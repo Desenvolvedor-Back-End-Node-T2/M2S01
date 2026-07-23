@@ -1,22 +1,22 @@
 import {Router, Request, Response} from "express";
 
-const router = Router();
+const routes = Router();
 
-router.get("/", (req: Request, res: Response) => {
-    res.status(200).json({
+routes.get("/", (req: Request, res: Response) => {
+     res.status(200).json({
         message: "API TechStore funcionando!"
     })
 })
 
-router.get("/sobre", (req: Request, res: Response) => {
-    res.status(200).json({
+routes.get("/sobre", (req: Request, res: Response) => {
+     res.status(200).json({
         empresa: "TechStore",
         versao: "1.0.0",
         tecnologia: "Node.js, Express e TypeScript"
     })
 })
 
-router.get("/produtos", (req: Request, res: Response) => {
+routes.get("/produtos", (req: Request, res: Response) => {
     const produtos = [
         {
             id: 1,
@@ -35,5 +35,13 @@ router.get("/produtos", (req: Request, res: Response) => {
         }
     ]
 
+    if(!produtos){
+        res.status(200).json({
+            message: "Nenhum produto cadastrado!"
+        })
+    }
+
     res.status(200).json(produtos)
 })
+
+export default routes;
